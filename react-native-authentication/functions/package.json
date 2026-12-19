@@ -1,8 +1,8 @@
 {
   "name": "functions",
   "scripts": {
-    "lint": "tslint --project tsconfig.json",
-    "build": "tsc",
+    "lint": "typescript tsc --noEmit && TSRS_FAST=0 OXLINT_TSGOLINT_PATH=./node_modules/.bin/tsrs-lint oxlint --type-aware --deny-warnings src",
+    "build": "typescript tsc",
     "serve": "npm run build && firebase serve --only functions",
     "shell": "npm run build && firebase functions:shell",
     "start": "npm run shell",
@@ -17,8 +17,7 @@
     "twilio": "^3.29.2"
   },
   "devDependencies": {
-    "tslint": "^5.12.0",
-    "typescript": "^3.2.2"
+    "@jterrazz/typescript": "^12.5.0"
   },
   "private": true
 }
