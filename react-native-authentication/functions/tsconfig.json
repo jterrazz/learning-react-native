@@ -1,14 +1,21 @@
 {
   "compilerOptions": {
-    "module": "commonjs",
+    "module": "Node16",
     "noImplicitReturns": true,
     "noUnusedLocals": true,
     "outDir": "lib",
     "sourceMap": true,
     "strict": true,
-    "target": "es2015",
-    "noImplicitAny": false
+    "target": "ES2018",
+    "noImplicitAny": false,
+    "rootDir": "src",
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ]
   },
   "compileOnSave": true,
-  "include": ["src"]
+  "include": [
+    "src"
+  ]
 }

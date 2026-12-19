@@ -13,7 +13,7 @@ export default (req, res) => {
   admin
     .auth()
     .getUser(phone)
-    .then(userRecord => {
+    .then(() => {
       const code = Math.floor(Math.random() * 8999 + 1000);
 
       twilio.messages.create(
@@ -38,7 +38,7 @@ export default (req, res) => {
         }
       );
     })
-    .catch(err => {
+    .catch(() => {
       res.status(422).send({ error: "User not found" });
     });
 };
