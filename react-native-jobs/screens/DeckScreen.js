@@ -1,20 +1,14 @@
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import React, { Component } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { connect } from "react-redux";
-import { Card, Button, Icon } from "react-native-elements";
-import { MapView } from "expo";
+import { Card, Button } from "@rneui/themed";
+import MapView from "react-native-maps";
 
 import * as actions from "../actions";
 import Swipe from "../components/Swipe";
 
 class DeckScreen extends Component {
-  static navigationOptions = {
-    title: "Jobs",
-    tabBarIcon: ({ tintColor }) => {
-      return <Icon name="description" size={30} color={tintColor} />;
-    }
-  };
-
   renderCard(job) {
     const initialRegion = {
       longitude: job.longitude,
@@ -24,7 +18,8 @@ class DeckScreen extends Component {
     };
 
     return (
-      <Card title={job.jobtitle}>
+      <Card>
+        <Card.Title>{job.jobtitle}</Card.Title>
         <View style={{ height: 300 }} pointerEvents="none">
           <MapView scrollEnabled={false} style={{ flex: 1 }} cacheEnabled={true} initialRegion={initialRegion} />
         </View>
@@ -39,11 +34,12 @@ class DeckScreen extends Component {
 
   renderNoMoreCards = () => {
     return (
-      <Card title="No more jobs">
+      <Card>
+        <Card.Title>No more jobs</Card.Title>
         <Button
           title="Load more jobs"
-          backgroundColor="#a62424"
-          icon={{ name: "my-location" }}
+          buttonStyle={{ backgroundColor: "#a62424" }}
+          icon={<MaterialIcons name="my-location" size={22} color="white" />}
           onPress={() => this.props.navigation.navigate("map")}
         />
       </Card>

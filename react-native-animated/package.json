@@ -1,19 +1,32 @@
 {
-  "main": "node_modules/expo/AppEntry.js",
+  "main": "expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "eject": "expo eject"
+    "prebuild": "expo prebuild"
   },
   "dependencies": {
-    "expo": "^32.0.0",
-    "react": "16.5.0",
-    "react-native": "https://github.com/expo/react-native/archive/sdk-32.0.0.tar.gz",
-    "react-native-elements": "^1.1.0"
+    "@expo/vector-icons": "^15.0.2",
+    "@rneui/base": "^5.0.0",
+    "@rneui/themed": "^5.0.0",
+    "expo": "~58.1.5",
+    "expo-font": "~58.0.12",
+    "expo-splash-screen": "~58.0.16",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1"
   },
   "devDependencies": {
-    "babel-preset-expo": "^5.0.0"
+    "@babel/core": "^7.29.21",
+    "@testing-library/jest-native": "^5.4.3",
+    "@testing-library/react-native": "^13.3.3",
+    "babel-preset-expo": "~58.0.32",
+    "react-refresh": "^0.19.0",
+    "react-test-renderer": "19.3.0"
   },
-  "private": true
+  "private": true,
+  "resolutions": {
+    "**/@expo/fingerprint/minimatch": "^11.0.30"
+  }
 }

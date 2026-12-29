@@ -2,9 +2,11 @@ import React, { Component } from "react";
 import { View, Animated } from "react-native";
 
 class Ball extends Component {
-  componentWillMount() {
-    this.position = new Animated.ValueXY(0, 0);
+  position = new Animated.ValueXY();
+
+  componentDidMount() {
     Animated.spring(this.position, {
+      useNativeDriver: false,
       toValue: { x: 200, y: 500 }
     }).start();
   }

@@ -1,8 +1,7 @@
 import React, { Component } from "react";
-import { View, Text, StyleSheet, AsyncStorage } from "react-native";
+import { ActivityIndicator, View, StyleSheet } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import Slides from "../components/Slides";
-import { AppLoading } from "expo";
-import * as _ from "lodash";
 
 const SLIDE_DATA = [
   { text: "Welcome to JobApp", backgroundColor: "#6f3aee" },
@@ -12,12 +11,11 @@ const SLIDE_DATA = [
 export default class WelcomeScreen extends Component {
   state = { token: null };
 
-  async componentWillMount() {
-    let token = await AsyncStorage.getItem("fb_token");
+  async componentDidMount() {
+    const token = await AsyncStorage.getItem("fb_token").catch(() => null);
 
     if (token) {
-      this.props.navigation.navigate("map");
-      this.setState({ token });
+      this.props.navigation.replace("main");
     } else this.setState({ token: false });
   }
 
@@ -26,8 +24,8 @@ export default class WelcomeScreen extends Component {
   };
 
   render() {
-    if (_.isNull(this.state.token)) {
-      return <AppLoading />;
+    if (this.state.token === null) {
+      return <ActivityIndicator />;
     }
     return (
       <View style={styles.container}>

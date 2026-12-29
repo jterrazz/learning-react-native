@@ -1,8 +1,9 @@
 import React, { Component } from "react";
 import { View, Text } from "react-native";
-import { Input, Button } from "react-native-elements";
+import { Input, Button } from "@rneui/themed";
 import axios from "axios";
-import firebase from "firebase";
+import firebase from "firebase/compat/app";
+import "firebase/compat/auth";
 
 const ROOT_URL =
   "https://us-central1-react-native-authenticat-a761d.cloudfunctions.net";
@@ -39,7 +40,7 @@ class SignInForm extends Component {
         code
       });
 
-      firebase.auth().signInWithCustomToken(data.token);
+      await firebase.auth().signInWithCustomToken(data.token);
     } catch (err) {
       console.log(err);
     }

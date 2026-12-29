@@ -1,28 +1,10 @@
 import React, { Component } from "react";
 import { View, Text, StyleSheet, Platform, ScrollView, Linking } from "react-native";
-import { Button, Card, Icon } from "react-native-elements";
+import { Button, Card } from "@rneui/themed";
 import { connect } from "react-redux";
-import { MapView } from "expo";
+import MapView from "react-native-maps";
 
 class ReviewScreen extends Component {
-  static navigationOptions = ({ navigation }) => {
-    return {
-      title: "Review jobs",
-      tabBarIcon: ({ tintColor }) => {
-        return <Icon name="favorite" size={30} color={tintColor} />;
-      },
-      headerRight: (
-        <Button
-          title="Settings"
-          type="clear"
-          onPress={() => {
-            navigation.navigate("settings");
-          }}
-        />
-      )
-    };
-  };
-
   renderLikedJobs() {
     return this.props.likedJobs.map(job => {
       const { company, formattedRelativeTime, url, jobId, jobtitle } = job;
@@ -34,14 +16,15 @@ class ReviewScreen extends Component {
       };
 
       return (
-        <Card title={jobtitle} key={jobId}>
+        <Card key={jobId}>
+          <Card.Title>{jobtitle}</Card.Title>
           <View style={{ height: 200 }}>
             <MapView scrollEnabled={false} style={{ flex: 1 }} cacheEnabled={true} initialRegion={initialRegion} />
             <View style={styles.detailWrapper}>
               <Text style={styles.italics}>{company}</Text>
               <Text style={styles.italics}>{formattedRelativeTime}</Text>
             </View>
-            <Button title="Apply now !" backgroundColor="#7741fa" onPress={() => Linking.openURL(url)} />
+            <Button title="Apply now !" buttonStyle={{ backgroundColor: "#7741fa" }} onPress={() => Linking.openURL(url)} />
           </View>
         </Card>
       );

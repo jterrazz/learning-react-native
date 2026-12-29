@@ -2,8 +2,6 @@
   "expo": {
     "name": "react-native-jobs",
     "slug": "e",
-    "privacy": "public",
-    "sdkVersion": "32.0.0",
     "platforms": [
       "ios",
       "android"
@@ -19,11 +17,12 @@
     "updates": {
       "fallbackToCacheTimeout": 0
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
     "ios": {
       "supportsTablet": true
-    }
+    },
+    "scheme": "fb263949087813847",
+    "plugins": [
+      "expo-notifications"
+    ]
   }
 }

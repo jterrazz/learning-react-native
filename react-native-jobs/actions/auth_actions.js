@@ -1,26 +1,16 @@
-import { AsyncStorage } from "react-native";
-import { Facebook } from "expo";
-
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { FACEBOOK_LOGIN_SUCCESS, FACEBOOK_LOGIN_FAIL } from "./types";
 
-export const facebookLogin = () => async dispatch => {
-  let token = await AsyncStorage.getItem("fb_token");
-  if (token) {
-    dispatch({ type: FACEBOOK_LOGIN_SUCCESS, payload: token });
-  } else {
-    await doFacebookLogin(dispatch);
+export const facebookLogin = prompt => async dispatch => {
+  try {
+    const result = await prompt();
+    const token = result.authentication?.accessToken || result.params?.access_token;
+    if (result.type === "success" && token) {
+      await AsyncStorage.setItem("fb_token", token);
+      return dispatch({ type: FACEBOOK_LOGIN_SUCCESS, payload: token });
+    }
+  } catch {
+    // Let the user retry from the sign-in screen.
   }
-};
-
-const doFacebookLogin = async dispatch => {
-  let { type, token } = await Facebook.logInWithReadPermissionsAsync("263949087813847", {
-    permissions: ["public_profile"]
-  });
-
-  if (type === "cancel") {
-    return dispatch({ type: FACEBOOK_LOGIN_FAIL });
-  }
-
-  await AsyncStorage.setItem("fb_token", token);
-  dispatch({ type: FACEBOOK_LOGIN_SUCCESS, payload: token });
+  dispatch({ type: FACEBOOK_LOGIN_FAIL });
 };

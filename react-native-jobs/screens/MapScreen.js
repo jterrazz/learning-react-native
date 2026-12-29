@@ -1,19 +1,13 @@
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import React, { Component } from "react";
 import { View, Text, StyleSheet } from "react-native";
-import { MapView } from "expo";
+import MapView from "react-native-maps";
 import { connect } from "react-redux";
-import { Button, Icon } from "react-native-elements";
+import { Button } from "@rneui/themed";
 
 import * as actions from "../actions";
 
 class MapScreen extends Component {
-  static navigationOptions = {
-    title: "Map",
-    tabBarIcon: ({ tintColor }) => {
-      return <Icon name="my-location" size={30} color={tintColor} />;
-    }
-  };
-
   state = { region: { longitude: -122, longitudeDelta: 0.04, latitude: 37, latitudeDelta: 0.09 } };
 
   onRegionChangeComplete = region => {
@@ -36,10 +30,9 @@ class MapScreen extends Component {
         />
         <View style={styles.buttonContainer}>
           <Button
-            large
             title="Search this area"
-            backgroundColor="#009688"
-            icon={{ name: "search" }}
+            buttonStyle={{ backgroundColor: "#009688" }}
+            icon={<MaterialIcons name="search" size={22} color="white" />}
             onPress={this.onButtonPress}
           />
         </View>

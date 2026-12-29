@@ -1,44 +1,36 @@
-import React, { Component } from "react";
-import { View, Text, StyleSheet } from "react-native";
-import { connect } from "react-redux";
-import * as actions from "../actions";
+import React from "react";
+import { ActivityIndicator, Button, StyleSheet, View } from "react-native";
+import { useDispatch, useSelector } from "react-redux";
+import * as Facebook from "expo-auth-session/providers/facebook";
+import * as WebBrowser from "expo-web-browser";
+import { expo } from "../app.json";
+import { facebookLogin } from "../actions";
 
-class AuthScreen extends Component {
-  componentDidMount() {
-    this.props.facebookLogin();
-    this.onAuthComplete(this.props);
-  }
+WebBrowser.maybeCompleteAuthSession();
 
-  componentWillReceiveProps(nextProps) {
-    this.onAuthComplete(nextProps);
-  }
+export default function AuthScreen({ navigation }) {
+  const dispatch = useDispatch();
+  const token = useSelector(state => state.auth.token);
+  const [request, , prompt] = Facebook.useAuthRequest({
+    clientId: expo.scheme.slice(2),
+    scopes: ["public_profile"]
+  });
 
-  onAuthComplete(props) {
-    if (props.token) {
-      this.props.navigation.navigate("map");
-    }
-  }
+  React.useEffect(() => {
+    if (token) navigation.replace("main");
+  }, [navigation, token]);
 
-  render() {
-    return (
-      <View style={styles.container}>
-        <Text>AUTHENTICATION</Text>
-      </View>
-    );
-  }
+  return (
+    <View style={styles.container}>
+      {request ? (
+        <Button title="Sign in with Facebook" onPress={() => dispatch(facebookLogin(prompt))} />
+      ) : (
+        <ActivityIndicator />
+      )}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1
-  }
+  container: { flex: 1, alignItems: "center", justifyContent: "center" }
 });
-
-function mapStateToProps({ auth }) {
-  return { token: auth.token };
-}
-
-export default connect(
-  mapStateToProps,
-  actions
-)(AuthScreen);
