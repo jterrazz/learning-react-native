@@ -2,7 +2,8 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import SignUpForm from "./components/SignUpForm";
 import SignInForm from "./components/SignInForm";
-import firebase from "firebase";
+import firebase from "firebase/compat/app";
+import "firebase/compat/auth";
 
 export default class App extends React.Component {
   componentDidMount() {
@@ -15,7 +16,7 @@ export default class App extends React.Component {
       messagingSenderId: "970962654309"
     };
 
-    firebase.initializeApp(config);
+    if (!firebase.apps.length) firebase.initializeApp(config);
   }
 
   render() {

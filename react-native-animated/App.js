@@ -1,19 +1,22 @@
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { Card, Button } from "react-native-elements";
+import { Card, Button } from "@rneui/themed";
 // import Ball from "./src/Ball";
 import Deck from "./src/Deck";
 
 export default class App extends React.Component {
   renderCard(item) {
     return (
-      <Card title={item.text} image={{ uri: item.uri }}>
+      <Card>
+        <Card.Title>{item.text}</Card.Title>
+        <Card.Image source={{ uri: item.uri }} />
         <Text style={{ marginBottom: 10 }}>
           I can customize the Card further
         </Text>
         <Button
-          icon={{ name: "code" }}
-          backgroundColor="#03A9F4"
+          icon={<MaterialIcons name="code" size={22} color="white" />}
+          buttonStyle={{ backgroundColor: "#03A9F4" }}
           title="View Now !"
         />
       </Card>

@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import { View, Animated, PanResponder, Dimensions, LayoutAnimation, UIManager } from "react-native";
+import { View, Animated, PanResponder, Dimensions, LayoutAnimation } from "react-native";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
 const SWIPE_THRESHOLD = 0.25 * SCREEN_WIDTH;
@@ -35,20 +35,17 @@ class Swipe extends Component {
     this.state = { panResponder, position, index: 0 };
   }
 
-  componentWillReceiveProps(nextProps) {
-    if (nextProps.data !== this.props.data) {
+  componentDidUpdate(previousProps) {
+    if (previousProps.data !== this.props.data) {
+      this.state.position.setValue({ x: 0, y: 0 });
       this.setState({ index: 0 });
     }
-  }
-
-  componentWillUpdate() {
-    UIManager.setLayoutAnimationEnabledExperimental && UIManager.setLayoutAnimationEnabledExperimental(true);
-    LayoutAnimation.spring();
   }
 
   forceSwipe(direction) {
     const x = direction === "right" ? SCREEN_WIDTH : -SCREEN_WIDTH;
     Animated.timing(this.state.position, {
+      useNativeDriver: false,
       toValue: { x, y: 0 },
       duration: SWIPE_OUT_DURATION
     }).start(() => this.onSwipeComplete(direction));
@@ -60,11 +57,13 @@ class Swipe extends Component {
 
     direction === "right" ? onSwipeRight(item) : onSwipeLeft(item);
     this.state.position.setValue({ x: 0, y: 0 });
-    this.setState({ index: this.state.index + 1 });
+    LayoutAnimation.spring();
+    this.setState(state => ({ index: state.index + 1 }));
   }
 
   resetPosition() {
     Animated.spring(this.state.position, {
+      useNativeDriver: false,
       toValue: { x: 0, y: 0 }
     }).start();
   }
@@ -106,7 +105,7 @@ class Swipe extends Component {
         }
 
         return (
-          <Animated.View key={item.id} style={[styles.cardStyle, { top: 10 * (i - this.state.index), zIndex: 5 }]}>
+          <Animated.View key={item[this.props.keyProp]} style={[styles.cardStyle, { top: 10 * (i - this.state.index), zIndex: 5 }]}>
             {this.props.renderCard(item)}
           </Animated.View>
         );

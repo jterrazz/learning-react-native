@@ -1,20 +1,26 @@
-import { Permissions, Notifications } from "expo";
-import { AsyncStorage } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import Constants from "expo-constants";
+import * as Device from "expo-device";
+import * as Notifications from "expo-notifications";
+import { Platform } from "react-native";
 import axios from "axios";
 
-const PUSH_ENDPOINT = "http://rallycoding.herokuapp.com/api/tokens";
+export default async function registerForNotifications() {
+  const endpoint = process.env.EXPO_PUBLIC_PUSH_ENDPOINT;
+  const projectId = Constants.easConfig?.projectId ?? Constants.expoConfig?.extra?.eas?.projectId;
+  if (!Device.isDevice || !projectId || !endpoint?.startsWith("https://")) return;
 
-export default async () => {
-  let previousToken = await AsyncStorage.getItem("pushtoken");
-
-  if (previousToken) return;
-  else {
-    let { status } = await Permissions.askAsync(Permissions.NOTIFICATIONS);
-
-    if (status !== "granted") return;
-
-    const token = await Notifications.getExpoPushTokenAsync();
-    await axios.post(PUSH_ENDPOINT, { token: { token } });
-    AsyncStorage.setItem("pushtoken", token);
+  if (Platform.OS === "android") {
+    await Notifications.setNotificationChannelAsync("default", {
+      name: "Default",
+      importance: Notifications.AndroidImportance.DEFAULT
+    });
   }
-};
+  const { status } = await Notifications.requestPermissionsAsync();
+  if (status !== "granted") return;
+
+  const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId });
+  if ((await AsyncStorage.getItem("pushtoken")) === token) return;
+  await axios.post(endpoint, { token: { token } });
+  await AsyncStorage.setItem("pushtoken", token);
+}

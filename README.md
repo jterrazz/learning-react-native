@@ -44,7 +44,7 @@ Complete authentication system with phone number verification using Firebase and
 
 **Focus**: State Management & Navigation
 
-Job search application with complex state management, navigation, and external API integration.
+Job search example with a map, a swipe deck, and persistent favorites. The deck uses a local sample response.
 
 **Key Technologies:**
 
@@ -53,18 +53,24 @@ Job search application with complex state management, navigation, and external A
 - Facebook Authentication
 - Offline persistence
 - Geolocation services
-- External job APIs
+- Expo notifications
 
 ## Getting Started
 
-Each project is self-contained with its own dependencies and setup instructions. Navigate to individual project directories for specific README files and installation steps.
+Use Node.js 24 and Yarn Classic. Each Expo SDK 58 example has its own lockfile.
+From `react-native-animated`, `react-native-authentication/app`, or `react-native-jobs`, run
 
-All projects use Expo for development:
-
-```bash
-cd [project-name]
-expo start
+```sh
+yarn install --frozen-lockfile
+yarn start
 ```
+
+For a local bundle check, run `npx expo export --platform ios --platform android`.
+The repository's `make check` lints and builds the Firebase functions separately.
+
+Facebook sign-in in the jobs example uses a native development build and the
+app scheme in `app.json`. To opt in to push registration on a device, configure
+an EAS project ID and set `EXPO_PUBLIC_PUSH_ENDPOINT` to an HTTPS endpoint you control.
 
 ## Architecture Patterns Explored
 

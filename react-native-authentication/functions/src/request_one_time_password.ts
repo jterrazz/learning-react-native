@@ -1,4 +1,5 @@
-import * as admin from "firebase-admin";
+import { getAuth } from "firebase-admin/auth";
+import { getDatabase } from "firebase-admin/database";
 import twilio from "./twilio";
 
 const FROM_PHONE = "+15005550006";
@@ -10,8 +11,7 @@ export default (req, res) => {
 
   const phone = String(req.body.phone).replace(/[^\d]/g, "");
 
-  admin
-    .auth()
+  getAuth()
     .getUser(phone)
     .then(() => {
       const code = Math.floor(Math.random() * 8999 + 1000);
@@ -25,8 +25,7 @@ export default (req, res) => {
         err => {
           if (err) return res.status(422).send(err); // For testing purposes
 
-          admin
-            .database()
+          getDatabase()
             .ref(`users/${phone}`)
             .update({ code, codeValid: true })
             .then(() => {

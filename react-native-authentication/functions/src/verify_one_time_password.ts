@@ -1,4 +1,5 @@
-import * as admin from "firebase-admin";
+import { getAuth } from "firebase-admin/auth";
+import { getDatabase } from "firebase-admin/database";
 
 export default (req, res) => {
   console.log("HERE");
@@ -9,11 +10,10 @@ export default (req, res) => {
   const phone = String(req.body.phone).replace(/[^\d]/g, "");
   const code = parseInt(req.body.code);
 
-  admin
-    .auth()
+  getAuth()
     .getUser(phone)
     .then(() => {
-      const ref = admin.database().ref(`users/${phone}`);
+      const ref = getDatabase().ref(`users/${phone}`);
 
       ref.on("value", snapshot => {
         ref.off();
@@ -27,8 +27,7 @@ export default (req, res) => {
         ref
           .update({ codeValid: false })
           .then(() => {
-            admin
-              .auth()
+            getAuth()
               .createCustomToken(phone)
               .then(token => res.send({ token }))
               .catch(error => res.status(422).send({ error })); // Don't use in production

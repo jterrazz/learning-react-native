@@ -1,7 +1,7 @@
 import { createStore, compose, applyMiddleware } from "redux";
 import { persistStore, persistReducer } from "redux-persist";
-import storage from "redux-persist/lib/storage";
-import thunk from "redux-thunk";
+import storage from "@react-native-async-storage/async-storage";
+import { thunk } from "redux-thunk";
 
 import rootReducer from "../reducers";
 
